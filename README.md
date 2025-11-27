@@ -72,85 +72,8 @@ To fully test the application (including background emails), you need two termin
 **Terminal 1: Start the API Server**
 ```bash
 php artisan serve --port=8081
-
-Here is a clean, professional, and ready-to-paste README.md file. It covers all the features you implemented (Sanctum, Policies, Queues, Attendance Logic) in a structured format.
-Markdown
-
-# 🏢 Mini HR: Attendance & Leave Management API
-
-A robust RESTful API built with **Laravel 11** & **MySQL** to manage employee records, daily attendance, and leave requests. This project demonstrates advanced Laravel concepts including Custom Authentication, Policies, Background Queues, and Mailables.
-
----
-
-## 🚀 Key Features
-
-* **🔐 Authentication:** Secure Token-based auth using **Laravel Sanctum** (Custom `Employee` model).
-* **👥 Employee Management:** Admin-controlled CRUD operations for employee profiles.
-* **⏱️ Attendance System:** * Smart Check-in / Check-out logic.
-    * Prevents duplicate check-ins or invalid check-outs.
-    * Tracks daily status (Present/Absent).
-* **📅 Leave Management:** * Employees can apply for leave.
-    * **Authorization:** Only Admins can Approve/Reject leaves (via Laravel Policies).
-    * Employees can only edit their own pending requests.
-* **📩 Notifications:** Asynchronous email notifications sent to Admins via **Queues & Jobs** when a leave is applied.
-
----
-
-## 🛠️ Tech Stack
-
-* **Framework:** Laravel 11
-* **Database:** MySQL
-* **Auth:** Laravel Sanctum
-* **Queue Driver:** Database
-* **Mail Driver:** Log (For local testing)
-
----
-
-## ⚙️ Installation & Setup
-
-1.  **Clone the repository**
-    ```bash
-    git clone <your-repo-url>
-    cd <project-folder>
-    ```
-
-2.  **Install Dependencies**
-    ```bash
-    composer install
-    ```
-
-3.  **Environment Configuration**
-    Copy the example env file and generate the key.
-    ```bash
-    cp .env.example .env
-    php artisan key:generate
-    ```
-
-4.  **Database Setup**
-    * Create a database in MySQL (e.g., `mini_hr_db`).
-    * Update your `.env` file with DB credentials.
-    * **Crucial:** Ensure Queue and Mail drivers are set for local testing:
-    ```env
-    DB_DATABASE=mini_hr_db
-    QUEUE_CONNECTION=database
-    MAIL_MAILER=log
-    ```
-
-5.  **Run Migrations**
-    ```bash
-    php artisan migrate
-    ```
-
----
-
-## 🏃‍♂️ How to Run
-
-To fully test the application (including background emails), you need two terminal windows running.
-
-**Terminal 1: Start the API Server**
-```bash
-php artisan serve --port=8081
 ```
+
 **Terminal 2: Start the Queue Worker (For Emails)**
 ```bash
 php artisan queue:work
