@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendLeaveEmail;
 use App\Models\Leave;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -40,6 +41,8 @@ class LeaveController extends Controller
             'reason' => $request->reason,
             'status' => 'pending' //forcing default status to pending
         ]);
+
+        SendLeaveEmail::dispatch($leave);
 
         return response()->json([
             'status' => true,
