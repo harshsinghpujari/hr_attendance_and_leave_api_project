@@ -17,7 +17,7 @@ class EmployeeController extends Controller
             'data' => $employees
         ]);
     }
-
+    
     // Create new employee
     public function store(Request $request)
     {

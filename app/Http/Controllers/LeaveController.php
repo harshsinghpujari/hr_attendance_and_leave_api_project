@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Leave;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class LeaveController extends Controller
 {
@@ -69,6 +70,14 @@ class LeaveController extends Controller
 
         if (!$leave) {
             return response()->json(['status' => false, 'message' => 'Leave not found'], 404);
+        }
+
+        if ($request->has('status')) {
+            Gate::authorize('approve', $leave);
+        }
+
+        if($request->has('reason') || $request->has('start_date') || $request->has('end_date')) {
+            Gate::authorize('update', $leave);
         }
 
         $request->validate([
